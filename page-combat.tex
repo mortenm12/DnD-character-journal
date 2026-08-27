@@ -1,0 +1,26 @@
+% Tegneflade: A5 med 1cm margin => 12.8cm x 19.0cm skriveflade
+\begin{tikzpicture}[x=1cm, y=1cm]
+  \path[use as bounding box] (0,0) rectangle (12.8,19.0);
+
+  \dndpageframe{12.8}{19.0}
+
+  % --- Raekke 1: Armor Class | Initiative | Speed -------------------------
+  \dndshield{0.3}{15.5}{3.9333}{3.2}{ARMOR CLASS}
+  \dndfield[bottom][dndboxplain]{4.4333}{15.5}{3.9333}{3.2}{INITIATIVE}
+  \dndfield[bottom][dndboxplain]{8.5667}{15.5}{3.9333}{3.2}{SPEED}
+
+  % --- Current Hit Points (med Hit Point Maximum indeni) ------------------
+  \dndfield[bottom][dndboxplain]{0.3}{9.55}{12.2}{5.60}{CURRENT HIT POINTS}
+  \dndfield[top]{8.3}{14.15}{4.0}{1.1}{HIT POINT MAXIMUM}
+
+  % --- Temporary Hit Points ------------------------------------------------
+  \dndfield[bottom][dndboxplain]{0.3}{5.80}{12.2}{3.40}{TEMPORARY HIT POINTS}
+
+  % --- Raekke: Hit Dice | Death Saves ---------------------------------------
+  \dndfield[bottom][dndboxplain]{0.3}{0.30}{5.95}{5.15}{HIT DICE}
+  \dndfield[top]{0.6}{4.15}{3.0}{1.0}{Total}
+
+  \dndfield[bottom][dndboxplain]{6.55}{0.30}{5.95}{5.15}{DEATH SAVES}
+  \dndsaverow{6.85}{4.45}{5.35}{SUCCESSES}{3}
+  \dndsaverow{6.85}{3.45}{5.35}{FAILURES}{3}
+\end{tikzpicture}

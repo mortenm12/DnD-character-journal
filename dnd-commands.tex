@@ -110,3 +110,31 @@
     \dndrow{#1}{\dndry}{#3}{#4}{\dndlbl}
   }
 }
+
+% ---------------------------------------------------------------------------
+% \dndshield{x}{y}{bredde}{hoejde}{label}
+% Skjold-form til Armor Class: fem-kantet omrids (flad top, spids bund) med
+% et label centreret nederst. (x,y) er nederste venstre hjoerne af den
+% omsluttende boks, ligesom i \dndfield.
+% ---------------------------------------------------------------------------
+\NewDocumentCommand{\dndshield}{m m m m m}{%
+  \draw[dndbox, rounded corners=3pt]
+    (#1,#2+#4*0.55) -- (#1,#2+#4) -- (#1+#3,#2+#4) -- (#1+#3,#2+#4*0.55)
+    -- (#1+#3/2,#2) -- cycle;
+  \node[font=\sffamily\bfseries\fontsize{6.5}{7.5}\selectfont, text=dndsecondary,
+        align=center] at (#1+#3/2,#2+#4*0.30) {#5};
+}
+
+% ---------------------------------------------------------------------------
+% \dndsaverow{x}{y-top}{bredde}{label}{n}
+% Én raekke i Death Saves: label til venstre + n cirkler til hoejre.
+% #2 er den OEVERSTE kant af raekken (indholdet centreres lodret over 0.7cm).
+% ---------------------------------------------------------------------------
+\NewDocumentCommand{\dndsaverow}{m m m m m}{%
+  \pgfmathsetmacro{\dndsrmidy}{#2-0.35}
+  \node[anchor=west, dndlabel] at ($(#1,\dndsrmidy)+(0.15,0)$) {#4};
+  \foreach \dndsi in {1,...,#5} {
+    \pgfmathsetmacro{\dndsrcx}{#1+#3-0.3-(\dndsi-1)*0.55}
+    \draw[dndsecondary, line width=0.7pt] (\dndsrcx,\dndsrmidy) circle (0.15);
+  }
+}
