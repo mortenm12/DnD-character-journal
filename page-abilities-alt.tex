@@ -1,0 +1,96 @@
+\begin{tikzpicture}[x=1cm, y=1cm]
+  \path[use as bounding box] (0,0) rectangle (12.8,19.0);
+
+  \dndpageframe{12.8}{19.0}
+
+  % ---------------------------------------------------------------------
+  % Ability grid: 2 raekker x 3 kolonner, hver celle er et ability-kort
+  % med paahaeftet saving-throw cirkel + lodret label. Grid ligger i et
+  % graat panel oevers paa siden -- ingen lang smal kolonne med luft.
+  % ---------------------------------------------------------------------
+  \def\dndPanelX{0.35}
+  \def\dndPanelW{12.10}
+  \def\dndAbilityTop{18.65}
+  \def\dndAbilityH{7.60}
+  \pgfmathsetmacro{\dndAbilityBot}{\dndAbilityTop-\dndAbilityH}
+  \draw[draw=dndsecondary, line width=0.9pt, rounded corners=6pt, fill=dndpanel]
+    (\dndPanelX,\dndAbilityBot) rectangle ++(\dndPanelW,\dndAbilityH);
+
+  \def\dndCellPadX{0.25}
+  \def\dndCellPadY{0.25}
+  \def\dndCellGapX{0.20}
+  \def\dndCellGapY{0.20}
+  \pgfmathsetmacro{\dndCellW}{(\dndPanelW-2*\dndCellPadX-2*\dndCellGapX)/3}
+  \pgfmathsetmacro{\dndCellH}{(\dndAbilityH-2*\dndCellPadY-\dndCellGapY)/2}
+  \pgfmathsetmacro{\dndColA}{\dndPanelX+\dndCellPadX}
+  \pgfmathsetmacro{\dndColB}{\dndColA+\dndCellW+\dndCellGapX}
+  \pgfmathsetmacro{\dndColC}{\dndColB+\dndCellW+\dndCellGapX}
+  \pgfmathsetmacro{\dndRowA}{\dndAbilityTop-\dndCellPadY-\dndCellH}
+  \pgfmathsetmacro{\dndRowB}{\dndRowA-\dndCellGapY-\dndCellH}
+
+  \dndabilitysavecard{\dndColA}{\dndRowA}{\dndCellW}{\dndCellH}{STRENGTH}
+  \dndabilitysavecard{\dndColB}{\dndRowA}{\dndCellW}{\dndCellH}{DEXTERITY}
+  \dndabilitysavecard{\dndColC}{\dndRowA}{\dndCellW}{\dndCellH}{CONSTITUTION}
+  \dndabilitysavecard{\dndColA}{\dndRowB}{\dndCellW}{\dndCellH}{INTELLIGENCE}
+  \dndabilitysavecard{\dndColB}{\dndRowB}{\dndCellW}{\dndCellH}{WISDOM}
+  \dndabilitysavecard{\dndColC}{\dndRowB}{\dndCellW}{\dndCellH}{CHARISMA}
+
+  % ---------------------------------------------------------------------
+  % Skills: to kolonner a 9 faerdigheder, samlet i ét bredt felt. "SKILLS"
+  % star centreret nederst i feltet i stedet for oppe i hjoernet.
+  % ---------------------------------------------------------------------
+  \def\dndSkillsTop{10.75}
+  \def\dndSkillsH{7.10}
+  \pgfmathsetmacro{\dndSkillsBot}{\dndSkillsTop-\dndSkillsH}
+  \draw[dndboxplain] (\dndPanelX,\dndSkillsBot) rectangle ++(\dndPanelW,\dndSkillsH);
+
+  \pgfmathsetmacro{\dndSkillColW}{(\dndPanelW-0.60-0.40)/2}
+  \pgfmathsetmacro{\dndSkillColXA}{\dndPanelX+0.30}
+  \pgfmathsetmacro{\dndSkillColXB}{\dndSkillColXA+\dndSkillColW+0.40}
+  \pgfmathsetmacro{\dndSkillRowTop}{\dndSkillsTop-0.25}
+  \def\dndSkillRowH{0.70}
+
+  \dndrowlist{\dndSkillColXA}{\dndSkillRowTop}{\dndSkillColW}{\dndSkillRowH}{%
+    Acrobatics (Dex),%
+    Animal Handling (Wis),%
+    Arcana (Int),%
+    Athletics (Str),%
+    Deception (Cha),%
+    History (Int),%
+    Insight (Wis),%
+    Intimidation (Cha),%
+    Investigation (Int)%
+  }
+  \dndrowlist{\dndSkillColXB}{\dndSkillRowTop}{\dndSkillColW}{\dndSkillRowH}{%
+    Medicine (Wis),%
+    Nature (Int),%
+    Perception (Wis),%
+    Performance (Cha),%
+    Persuasion (Cha),%
+    Religion (Int),%
+    Sleight of Hand (Dex),%
+    Stealth (Dex),%
+    Survival (Wis)%
+  }
+
+  \node[font=\sffamily\bfseries\fontsize{7}{8}\selectfont, text=dndsecondary]
+    at (\dndPanelX+\dndPanelW/2,\dndSkillsBot+0.22) {SKILLS};
+
+  % ---------------------------------------------------------------------
+  % Inspiration + Proficiency Bonus side om side, Passive Wisdom fuld
+  % bredde nederst.
+  % ---------------------------------------------------------------------
+  \def\dndInspTop{3.35}
+  \def\dndInspH{1.50}
+  \pgfmathsetmacro{\dndInspBot}{\dndInspTop-\dndInspH}
+  \pgfmathsetmacro{\dndInspColW}{(\dndPanelW-0.30)/2}
+  \pgfmathsetmacro{\dndInspColXB}{\dndPanelX+\dndInspColW+0.30}
+
+  \dndpill{\dndPanelX}{\dndInspBot}{\dndInspColW}{\dndInspH}{1.0}{square}{left}{INSPIRATION}
+  \dndpill{\dndInspColXB}{\dndInspBot}{\dndInspColW}{\dndInspH}{1.0}{circle}{right}{PROFICIENCY BONUS}
+
+  \def\dndPassiveTop{1.55}
+  \def\dndPassiveH{1.20}
+  \pgfmathsetmacro{\dndPassiveBot}{\dndPassiveTop-\dndPassiveH}
+  \dndpill{\dndPanelX}{\dndPassiveBot}{\dndPanelW}{\dndPassiveH}{0.9}{circle}{left}{PASSIVE WISDOM (PERCEPTION)}
+\end{tikzpicture}
