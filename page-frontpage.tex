@@ -1,0 +1,21 @@
+% Tegneflade: A5 med 1cm margin => 12.8cm x 19.0cm skriveflade
+\begin{tikzpicture}[x=1cm, y=1cm]
+  \path[use as bounding box] (0,0) rectangle (12.8,19.0);
+
+  \dndpageframe{12.8}{19.0}
+
+  % Indholdet holdes 0.3cm inde fra siderammen, så den indre linje får luft.
+  % --- Karakternavn (stort banner-felt øverst) -----------------------------
+  \dndfield[bottom][dndboxplain]{0.3}{16.6}{12.2}{2.1}{CHARACTER NAME}
+
+  % --- Række 1: Class \& Level | Background | Player Name -----------------
+  \dndfield{0.3}{14.7}{3.9333}{1.6}{CLASS \& LEVEL}
+  \dndfield{4.4333}{14.7}{3.9333}{1.6}{BACKGROUND}
+  \dndfield{8.5667}{14.7}{3.9333}{1.6}{PLAYER NAME}
+
+  % --- Række 2: Race | Alignment | Experience Points -----------------------
+  \dndfield{0.3}{12.9}{3.9333}{1.6}{RACE}
+  \dndfield{4.4333}{12.9}{3.9333}{1.6}{ALIGNMENT}
+  \dndfield{8.5667}{12.9}{3.9333}{1.6}{EXPERIENCE POINTS}
+
+\end{tikzpicture}

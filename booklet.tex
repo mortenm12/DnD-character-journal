@@ -1,106 +1,24 @@
-\documentclass[10pt,a5paper,twoside]{article}
-\usepackage[margin=12mm]{geometry}
+\documentclass[a5paper,twoside]{article}
 \usepackage[T1]{fontenc}
-\usepackage[utf8]{inputenc}
-\usepackage{array}
-\usepackage{multicol}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{0.6em}
-\pagestyle{empty}
+\usepackage{lmodern}
+\usepackage{tikz}
+\usetikzlibrary{calc}
+\usepackage{etoolbox}
+\usepackage{xparse}
+% inner+outer summer stadig til 2cm, så \textwidth forbliver 12.8cm som før --
+% men på ulige sider ligger den ekstra margin (inner) i venstre side, og på
+% lige sider ligger den i højre side, så heftet får et "gutter" til indbinding.
+\usepackage[top=1cm, bottom=1cm, inner=1.3cm, outer=0.7cm]{geometry}
 
-\newcommand{\entryline}[1]{\textbf{#1}\hfill\rule{0.62\linewidth}{0.4pt}\par}
-\newcommand{\notespage}[1]{
-  \section*{Notes #1}
-  \vspace{0.2em}
-  \rule{\linewidth}{0.4pt}\par\vspace{0.35cm}
-  \rule{\linewidth}{0.4pt}\par\vspace{0.35cm}
-  \rule{\linewidth}{0.4pt}\par\vspace{0.35cm}
-  \rule{\linewidth}{0.4pt}\par\vspace{0.35cm}
-  \rule{\linewidth}{0.4pt}\par\vspace{0.35cm}
-  \rule{\linewidth}{0.4pt}\par\vspace{0.35cm}
-  \rule{\linewidth}{0.4pt}\par\vspace{0.35cm}
-  \rule{\linewidth}{0.4pt}\par\vspace{0.35cm}
-  \rule{\linewidth}{0.4pt}\par\vspace{0.35cm}
-  \rule{\linewidth}{0.4pt}\par\vspace{0.35cm}
-  \rule{\linewidth}{0.4pt}\par\vspace{0.35cm}
-  \rule{\linewidth}{0.4pt}\par\vspace{0.35cm}
-  \rule{\linewidth}{0.4pt}\par\vspace{0.35cm}
-  \rule{\linewidth}{0.4pt}\par\vspace{0.35cm}
-}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+
+\input{dnd-commands}
 
 \begin{document}
-\begin{center}
-  {\LARGE D\&D Character Journal}\\[0.6em]
-  {\large A5 Booklet}
-\end{center}
 
-\vspace{0.8em}
-\entryline{Character Name}
-\entryline{Class \& Level}
-\entryline{Background}
-\entryline{Player Name}
-\entryline{Race}
-\entryline{Alignment}
-\entryline{Experience Points}
-
-\vspace{0.4em}
-\begin{tabular}{|>{\centering\arraybackslash}m{0.14\linewidth}|>{\centering\arraybackslash}m{0.14\linewidth}|>{\centering\arraybackslash}m{0.14\linewidth}|>{\centering\arraybackslash}m{0.14\linewidth}|>{\centering\arraybackslash}m{0.14\linewidth}|>{\centering\arraybackslash}m{0.14\linewidth}|}
-  \hline
-  STR & DEX & CON & INT & WIS & CHA \\ \hline
-  \vspace{1.2cm} & & & & & \\ \hline
-\end{tabular}
-
-\vspace{0.8em}
-\entryline{Armor Class}
-\entryline{Initiative}
-\entryline{Speed}
-\entryline{Hit Point Maximum}
-\entryline{Current Hit Points}
-\entryline{Temporary Hit Points}
-
+\input{page-frontpage}
 \newpage
-\section*{Character Details}
-\entryline{Proficiency Bonus}
-\entryline{Passive Perception}
-\entryline{Personality Traits}
-\entryline{Ideals}
-\entryline{Bonds}
-\entryline{Flaws}
-
-\vspace{0.8em}
-\textbf{Attacks \& Spellcasting}\par
-\vspace{0.3em}
-\begin{tabular}{|m{0.36\linewidth}|m{0.20\linewidth}|m{0.34\linewidth}|}
-  \hline
-  Name & Bonus & Damage / Type \\ \hline
-  \vspace{0.75cm} & & \\ \hline
-  \vspace{0.75cm} & & \\ \hline
-  \vspace{0.75cm} & & \\ \hline
-\end{tabular}
-
-\vspace{0.8em}
-\textbf{Features \& Traits}\par
-\vspace{0.3em}
-\rule{\linewidth}{0.4pt}\par\vspace{0.45cm}
-\rule{\linewidth}{0.4pt}\par\vspace{0.45cm}
-\rule{\linewidth}{0.4pt}\par\vspace{0.45cm}
-\rule{\linewidth}{0.4pt}
-
-\newpage
-\notespage{1}
-\newpage
-\notespage{2}
-\newpage
-\notespage{3}
-\newpage
-\notespage{4}
-\newpage
-\notespage{5}
-\newpage
-\notespage{6}
-\newpage
-\notespage{7}
-\newpage
-\notespage{8}
+\input{page-abilities}
 
 \end{document}
