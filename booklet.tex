@@ -1,0 +1,25 @@
+\documentclass[a5paper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{tikz}
+\usetikzlibrary{calc}
+\usepackage{etoolbox}
+\usepackage{xparse}
+\usepackage[top=1cm, bottom=1cm, inner=1.3cm, outer=0.7cm]{geometry}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+
+\input{dnd-commands}
+
+\begin{document}
+
+\input{page-frontpage}
+\newpage
+\input{page-combat}
+\newpage
+\input{page-abilities}
+\newpage
+\input{page-abilities-alt}
+
+\end{document}

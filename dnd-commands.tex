@@ -1,0 +1,199 @@
+% ---------------------------------------------------------------------------
+% FARVER -- rent sort/hvid
+% ---------------------------------------------------------------------------
+\definecolor{dndprimary}{HTML}{000000}     % ydre linje i dobbelt-trim
+\definecolor{dndsecondary}{HTML}{000000} % kant på felter + labels
+\definecolor{dndfill}{HTML}{FFFFFF}     % felt-fyld
+\definecolor{dndline}{HTML}{000000}     % indre kant på siderammen
+\definecolor{dndpanel}{HTML}{E6E6E6}    % grå panel-baggrund (ability grid)
+
+% ---------------------------------------------------------------------------
+% TIKZ-STILE
+% ---------------------------------------------------------------------------
+\tikzset{
+  dndbox/.style={
+    draw=dndsecondary, line width=0.9pt, rounded corners=2pt, fill=dndfill,
+  },
+  dndboxplain/.style={
+    draw=dndsecondary, line width=1.1pt, rounded corners=2pt, fill=dndfill,
+  },
+  dndlabel/.style={
+    font=\sffamily\bfseries\fontsize{6.5}{7.5}\selectfont,
+    text=dndsecondary, inner sep=0pt, align=left,
+  },
+}
+
+% ---------------------------------------------------------------------------
+% \dndfield[labelpos][stil]{x}{y}{bredde}{hoejde}{label}
+%   labelpos: top (default) eller bottom
+%   stil    : dndbox (default, fyldt) eller dndboxplain (hvid, kraftigere kant)
+% Genanvendelig ramme til ét felt: kant + baggrund + label i hjørnet.
+% ---------------------------------------------------------------------------
+\NewDocumentCommand{\dndfield}{O{top} O{dndbox} m m m m m}{%
+  \draw[#2] (#3,#4) rectangle ++(#5,#6);
+  \ifstrequal{#1}{bottom}
+    {\node[anchor=south west, dndlabel] at ($(#3,#4)+(0.15,0.10)$) {#7};}
+    {\node[anchor=north west, dndlabel] at ($(#3,#4)+(0.15,#6-0.22)$) {#7};}
+}
+
+% ---------------------------------------------------------------------------
+% \dndabilitybox{x}{y}{bredde}{hoejde}{label}
+% Ability-score-felt der ligner det rigtige karakterark: bred kasse med et
+% centreret label-banner øverst og en mindre boks nederst til selve scoren.
+% (x,y) er nederste venstre hjørne, ligesom i \dndfield.
+% ---------------------------------------------------------------------------
+\NewDocumentCommand{\dndabilitybox}{m m m m m}{%
+  \draw[dndbox] (#1,#2) rectangle ++(#3,#4);
+  \draw[dndsecondary, line width=0.9pt, rounded corners=2pt]
+    (#1,#2+#4-0.55) rectangle ++(#3,0.55);
+  \node[font=\sffamily\bfseries\fontsize{7.5}{9}\selectfont, text=dndsecondary]
+    at (#1+#3/2,#2+#4-0.30) {#5};
+  \pgfmathsetmacro{\dndabw}{#3*0.56}
+  \pgfmathsetmacro{\dndabh}{#4*0.34}
+  \pgfmathsetmacro{\dndabx}{#1+(#3-\dndabw)/2}
+  \draw[dndsecondary, line width=0.8pt, rounded corners=2pt, fill=dndfill]
+    (\dndabx,#2) rectangle ++(\dndabw,\dndabh);
+}
+
+% ---------------------------------------------------------------------------
+% \dndabilitysavecard{x}{y}{bredde}{hoejde}{label}
+% Alternativ ability-boks: kort med label øverst til venstre, en oval til
+% scoren nederst, og en påhæftet "saving throw"-cirkel med lodret,
+% bogstav-for-bogstav stablet label i en smal kolonne til højre for kortet.
+% (x,y) er nederste venstre hjørne af HELE cellen (kort + smal højre-kolonne).
+% ---------------------------------------------------------------------------
+\NewDocumentCommand{\dndabilitysavecard}{m m m m m}{%
+  \pgfmathsetmacro{\dndacw}{#3-0.9}
+  \draw[dndbox] (#1,#2) rectangle ++(\dndacw,#4);
+  \node[anchor=north west, font=\sffamily\bfseries\fontsize{7.5}{9}\selectfont, text=dndsecondary]
+    at ($(#1,#2+#4)+(0.18,-0.22)$) {#5};
+  \pgfmathsetmacro{\dndaovw}{\dndacw*0.48}
+  \pgfmathsetmacro{\dndaovh}{#4*0.20}
+  \pgfmathsetmacro{\dndaovcx}{#1+\dndacw/2}
+  \pgfmathsetmacro{\dndaovcy}{#2+#4*0.30}
+  \draw[dndsecondary, line width=0.9pt, fill=dndfill]
+    (\dndaovcx,\dndaovcy) ellipse ({\dndaovw/2} and {\dndaovh/2});
+  \pgfmathsetmacro{\dndstx}{#1+\dndacw+(#3-\dndacw)/2}
+  \pgfmathsetmacro{\dndsty}{#2+#4-0.32}
+  \draw[dndsecondary, line width=0.9pt, fill=dndfill] (\dndstx,\dndsty) circle (0.15);
+  \node[anchor=north, align=center, inner sep=0pt,
+        font=\sffamily\bfseries\fontsize{4.6}{6.6}\selectfont, text=dndsecondary]
+    at ($(\dndstx,\dndsty)+(0,-0.26)$)
+    {S\\A\\V\\I\\N\\G\\[1pt]T\\H\\R\\O\\W};
+}
+
+% ---------------------------------------------------------------------------
+% \dndvaluefield{x}{y}{bredde}{hoejde}{raekkehoejde}{label}
+% Én sammenhængende boks (afrundede hjørner ligesom resten af arket) med en
+% mindre boks indeni i venstre side til at udfylde en værdi, og label-teksten
+% centreret i resten af feltet. Bruges til Inspiration, Proficiency Bonus
+% og Passive Perception.
+% (x,y) er nederste venstre hjørne af HELE det tildelte felt (bredde x hoejde).
+% raekkehoejde er hoejden af selve rækken, centreret lodret i det tildelte
+% felt (så #4 kan være større, hvis der skal være luft).
+% ---------------------------------------------------------------------------
+\NewDocumentCommand{\dndvaluefield}{m m m m m m}{%
+  \pgfmathsetmacro{\dndvfy}{#2+(#4-#5)/2}
+  \draw[dndsecondary, line width=0.9pt, rounded corners=2pt, fill=dndfill]
+    (#1,\dndvfy) rectangle ++(#3,#5);
+  \pgfmathsetmacro{\dndvfpad}{0}
+  \pgfmathsetmacro{\dndvfvw}{#5*1.3}
+  \pgfmathsetmacro{\dndvfvh}{\dndvfvw}
+  \pgfmathsetmacro{\dndvfvx}{#1+\dndvfpad}
+  \pgfmathsetmacro{\dndvfvy}{\dndvfy+#5/2-\dndvfvh/2}
+  \draw[dndsecondary, line width=0.7pt, rounded corners=1.5pt, fill=dndfill]
+    (\dndvfvx,\dndvfvy) rectangle ++(\dndvfvw,\dndvfvh);
+  \pgfmathsetmacro{\dndvflx}{\dndvfvx+\dndvfvw+0.15}
+  \pgfmathsetmacro{\dndvflw}{#1+#3-\dndvflx}
+  \node[font=\sffamily\bfseries\fontsize{7}{8}\selectfont, text=dndsecondary]
+    at (\dndvflx+\dndvflw/2,\dndvfy+#5/2) {#6};
+}
+
+% ---------------------------------------------------------------------------
+% \dndpill{x}{y}{bredde}{hoejde}{raekkehoejde}{shape}{side}{label}
+% Ligesom \dndvaluefield, men mærket kan enten være et kvadrat eller en
+% cirkel, og kan sidde i venstre eller højre side af pillen. Bruges til at
+% variere INSPIRATION / PROFICIENCY BONUS / PASSIVE WISDOM visuelt.
+%   shape: square eller circle
+%   side : left eller right
+% ---------------------------------------------------------------------------
+\NewDocumentCommand{\dndpill}{m m m m m m m m}{%
+  \pgfmathsetmacro{\dndpy}{#2+(#4-#5)/2}
+  \draw[dndsecondary, line width=0.9pt, rounded corners=2pt, fill=dndfill]
+    (#1,\dndpy) rectangle ++(#3,#5);
+  \pgfmathsetmacro{\dndpmw}{#5*0.78}
+  \ifstrequal{#7}{left}
+    {\pgfmathsetmacro{\dndpmx}{#1+0.10}}
+    {\pgfmathsetmacro{\dndpmx}{#1+#3-\dndpmw-0.10}}
+  \pgfmathsetmacro{\dndpmy}{\dndpy+#5/2-\dndpmw/2}
+  \ifstrequal{#6}{circle}
+    {\draw[dndsecondary, line width=0.8pt, fill=dndfill]
+      (\dndpmx+\dndpmw/2,\dndpmy+\dndpmw/2) circle (\dndpmw/2);}
+    {\draw[dndsecondary, line width=0.8pt, rounded corners=1.5pt, fill=dndfill]
+      (\dndpmx,\dndpmy) rectangle ++(\dndpmw,\dndpmw);}
+  \ifstrequal{#7}{left}
+    {\pgfmathsetmacro{\dndplx}{\dndpmx+\dndpmw+0.15}
+     \pgfmathsetmacro{\dndplw}{#1+#3-0.15-\dndplx}}
+    {\pgfmathsetmacro{\dndplx}{#1+0.15}
+     \pgfmathsetmacro{\dndplw}{\dndpmx-0.15-\dndplx}}
+  \node[font=\sffamily\bfseries\fontsize{7}{8}\selectfont, text=dndsecondary]
+    at (\dndplx+\dndplw/2,\dndpy+#5/2) {#8};
+}
+
+% Ydre sideramme -- genbruges på hver side i heftet.
+% Dobbelt-linje trim: tynd guldlinje yderst + mørkere linje lige indenfor.
+\NewDocumentCommand{\dndpageframe}{m m}{%
+  \draw[dndprimary, line width=1.6pt, rounded corners=5pt] (0,0) rectangle ++(#1,#2);
+  \draw[dndline, line width=0.6pt, rounded corners=4pt]
+    (0.14,0.14) rectangle ++($(#1,#2)-(0.28,0.28)$);
+}
+
+% ---------------------------------------------------------------------------
+% \dndrow{x}{y-top}{bredde}{hoejde}{label}
+% Én række i en tjekliste: cirkel til afkrydsning + linje til at skrive
+% værdien på + label.
+% #2 er den ØVERSTE kant af rækken (indholdet centreres lodret i rækken).
+% ---------------------------------------------------------------------------
+\NewDocumentCommand{\dndrow}{m m m m m}{%
+  \pgfmathsetmacro{\dndrowmidy}{#2-#4/2}
+  \draw[dndsecondary, line width=0.7pt] ($(#1,\dndrowmidy)+(0.25,0)$) circle (0.15);
+  \draw[dndsecondary, line width=0.6pt] ($(#1,\dndrowmidy)+(0.55,-0.12)$) -- ++(0.85,0);
+  \node[anchor=west, dndlabel] at ($(#1,\dndrowmidy)+(1.52,0)$) {#5};
+}
+
+% \dndrowlist{x}{y-top for foerste raekke}{bredde}{raekke-hoejde}{komma-liste af labels}
+% Genererer flere \dndrow under hinanden -- bruges til saving throws og skills.
+\NewDocumentCommand{\dndrowlist}{m m m m m}{%
+  \foreach \dndlbl [count=\dndi from 0] in {#5} {
+    \pgfmathsetmacro{\dndry}{#2-\dndi*#4}
+    \dndrow{#1}{\dndry}{#3}{#4}{\dndlbl}
+  }
+}
+
+% ---------------------------------------------------------------------------
+% \dndshield{x}{y}{bredde}{hoejde}{label}
+% Skjold-form til Armor Class: fem-kantet omrids (flad top, spids bund) med
+% et label centreret nederst. (x,y) er nederste venstre hjoerne af den
+% omsluttende boks, ligesom i \dndfield.
+% ---------------------------------------------------------------------------
+\NewDocumentCommand{\dndshield}{m m m m m}{%
+  \draw[dndbox, rounded corners=3pt]
+    (#1,#2+#4*0.55) -- (#1,#2+#4) -- (#1+#3,#2+#4) -- (#1+#3,#2+#4*0.55)
+    -- (#1+#3/2,#2) -- cycle;
+  \node[font=\sffamily\bfseries\fontsize{6.5}{7.5}\selectfont, text=dndsecondary,
+        align=center] at (#1+#3/2,#2+#4*0.30) {#5};
+}
+
+% ---------------------------------------------------------------------------
+% \dndsaverow{x}{y-top}{bredde}{label}{n}
+% Én raekke i Death Saves: label til venstre + n cirkler til hoejre.
+% #2 er den OEVERSTE kant af raekken (indholdet centreres lodret over 0.7cm).
+% ---------------------------------------------------------------------------
+\NewDocumentCommand{\dndsaverow}{m m m m m}{%
+  \pgfmathsetmacro{\dndsrmidy}{#2-0.35}
+  \node[anchor=west, dndlabel] at ($(#1,\dndsrmidy)+(0.15,0)$) {#4};
+  \foreach \dndsi in {1,...,#5} {
+    \pgfmathsetmacro{\dndsrcx}{#1+#3-0.3-(\dndsi-1)*0.55}
+    \draw[dndsecondary, line width=0.7pt] (\dndsrcx,\dndsrmidy) circle (0.15);
+  }
+}
