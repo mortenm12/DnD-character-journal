@@ -35,6 +35,52 @@
     {\node[anchor=north west, dndlabel] at ($(#3,#4)+(0.15,#6-0.22)$) {#7};}
 }
 
+% ---------------------------------------------------------------------------
+% \dndabilitybox{x}{y}{bredde}{hoejde}{label}
+% Ability-score-felt der ligner det rigtige karakterark: bred kasse med et
+% centreret label-banner øverst og en mindre boks nederst til selve scoren.
+% (x,y) er nederste venstre hjørne, ligesom i \dndfield.
+% ---------------------------------------------------------------------------
+\NewDocumentCommand{\dndabilitybox}{m m m m m}{%
+  \draw[dndbox] (#1,#2) rectangle ++(#3,#4);
+  \draw[dndgolddark, line width=0.9pt, rounded corners=2pt]
+    (#1,#2+#4-0.55) rectangle ++(#3,0.55);
+  \node[font=\sffamily\bfseries\fontsize{7.5}{9}\selectfont, text=dndgolddark]
+    at (#1+#3/2,#2+#4-0.30) {#5};
+  \pgfmathsetmacro{\dndabw}{#3*0.56}
+  \pgfmathsetmacro{\dndabh}{#4*0.34}
+  \pgfmathsetmacro{\dndabx}{#1+(#3-\dndabw)/2}
+  \draw[dndgolddark, line width=0.8pt, rounded corners=2pt, fill=dndfill]
+    (\dndabx,#2) rectangle ++(\dndabw,\dndabh);
+}
+
+% ---------------------------------------------------------------------------
+% \dndvaluefield{x}{y}{bredde}{hoejde}{raekkehoejde}{label}
+% Én sammenhængende boks (afrundede hjørner ligesom resten af arket) med en
+% mindre boks indeni i venstre side til at udfylde en værdi, og label-teksten
+% centreret i resten af feltet. Bruges til Inspiration, Proficiency Bonus
+% og Passive Perception.
+% (x,y) er nederste venstre hjørne af HELE det tildelte felt (bredde x hoejde).
+% raekkehoejde er hoejden af selve rækken, centreret lodret i det tildelte
+% felt (så #4 kan være større, hvis der skal være luft).
+% ---------------------------------------------------------------------------
+\NewDocumentCommand{\dndvaluefield}{m m m m m m}{%
+  \pgfmathsetmacro{\dndvfy}{#2+(#4-#5)/2}
+  \draw[dndgolddark, line width=0.9pt, rounded corners=2pt, fill=dndfill]
+    (#1,\dndvfy) rectangle ++(#3,#5);
+  \pgfmathsetmacro{\dndvfpad}{0}
+  \pgfmathsetmacro{\dndvfvw}{#5*1.3}
+  \pgfmathsetmacro{\dndvfvh}{\dndvfvw}
+  \pgfmathsetmacro{\dndvfvx}{#1+\dndvfpad}
+  \pgfmathsetmacro{\dndvfvy}{\dndvfy+#5/2-\dndvfvh/2}
+  \draw[dndgolddark, line width=0.7pt, rounded corners=1.5pt, fill=dndfill]
+    (\dndvfvx,\dndvfvy) rectangle ++(\dndvfvw,\dndvfvh);
+  \pgfmathsetmacro{\dndvflx}{\dndvfvx+\dndvfvw+0.15}
+  \pgfmathsetmacro{\dndvflw}{#1+#3-\dndvflx}
+  \node[font=\sffamily\bfseries\fontsize{7}{8}\selectfont, text=dndgolddark]
+    at (\dndvflx+\dndvflw/2,\dndvfy+#5/2) {#6};
+}
+
 % Ydre sideramme -- genbruges på hver side i heftet.
 % Dobbelt-linje trim: tynd guldlinje yderst + mørkere linje lige indenfor.
 \NewDocumentCommand{\dndpageframe}{m m}{%

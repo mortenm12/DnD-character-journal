@@ -3,24 +3,23 @@
 
   \dndpageframe{12.8}{19.0}
 
-  % --- Kolonne A: Ability Scores + Passive Perception (0.3 - 3.2) ---------
-  \dndfield{0.3}{16.05}{2.9}{2.65}{STRENGTH}
-  \dndfield{0.3}{13.25}{2.9}{2.65}{DEXTERITY}
-  \dndfield{0.3}{10.45}{2.9}{2.65}{CONSTITUTION}
-  \dndfield{0.3}{7.65}{2.9}{2.65}{INTELLIGENCE}
-  \dndfield{0.3}{4.85}{2.9}{2.65}{WISDOM}
-  \dndfield{0.3}{2.05}{2.9}{2.65}{CHARISMA}
-  \dndfield{0.3}{0.30}{2.9}{1.6}{PASSIVE PERCEPTION}
+  % --- Kolonne A: Ability Scores (0.3 - 3.2), fylder ned til 1.35 ---------
+  \dndabilitybox{0.3}{15.9333}{2.9}{2.7667}{STRENGTH}
+  \dndabilitybox{0.3}{13.0166}{2.9}{2.7667}{DEXTERITY}
+  \dndabilitybox{0.3}{10.0999}{2.9}{2.7667}{CONSTITUTION}
+  \dndabilitybox{0.3}{7.1832}{2.9}{2.7667}{INTELLIGENCE}
+  \dndabilitybox{0.3}{4.2665}{2.9}{2.7667}{WISDOM}
+  \dndabilitybox{0.3}{1.3498}{2.9}{2.7667}{CHARISMA}
 
   % --- Kolonne B: Inspiration | Prof. Bonus | Saving Throws | Skills ------
-  \dndfield{3.35}{17.4}{9.15}{1.3}{INSPIRATION}
-  \dndfield{3.35}{15.95}{9.15}{1.3}{PROFICIENCY BONUS}
+  \dndvaluefield{3.35}{17.4}{9.15}{1.3}{0.9}{INSPIRATION}
+  \dndvaluefield{3.35}{15.95}{9.15}{1.3}{0.9}{PROFICIENCY BONUS}
 
   \dndfield[top][dndboxplain]{3.35}{11.30}{9.15}{4.5}{SAVING THROWS}
   \dndrowlist{3.5}{15.25}{8.85}{0.6417}{Strength,Dexterity,Constitution,Intelligence,Wisdom,Charisma}
 
-  \dndfield[top][dndboxplain]{3.35}{0.30}{9.15}{10.85}{SKILLS}
-  \dndrowlist{3.5}{10.60}{8.85}{0.5667}{%
+  \dndfield[top][dndboxplain]{3.35}{1.35}{9.15}{9.80}{SKILLS}
+  \dndrowlist{3.5}{10.60}{8.85}{0.50833}{%
     Acrobatics (Dex),%
     Animal Handling (Wis),%
     Arcana (Int),%
@@ -40,4 +39,7 @@
     Stealth (Dex),%
     Survival (Wis)%
   }
+
+  % --- Fuld bredde: Passive Perception ------------------------------------
+  \dndvaluefield{0.3}{0.30}{12.2}{0.9}{0.7}{PASSIVE PERCEPTION}
 \end{tikzpicture}
