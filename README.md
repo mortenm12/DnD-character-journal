@@ -9,7 +9,7 @@ D\&D character journal in A5 booklet format, written in LaTeX.
 
 ## Build
 
-From `/home/runner/work/DnD-character-journal/DnD-character-journal` run:
+From the repository root run:
 
 ```bash
 pdflatex booklet.tex
