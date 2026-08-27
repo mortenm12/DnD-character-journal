@@ -5,6 +5,7 @@
 \definecolor{dndsecondary}{HTML}{000000} % kant på felter + labels
 \definecolor{dndfill}{HTML}{FFFFFF}     % felt-fyld
 \definecolor{dndline}{HTML}{000000}     % indre kant på siderammen
+\definecolor{dndpanel}{HTML}{E6E6E6}    % grå panel-baggrund (ability grid)
 
 % ---------------------------------------------------------------------------
 % TIKZ-STILE
@@ -55,6 +56,33 @@
 }
 
 % ---------------------------------------------------------------------------
+% \dndabilitysavecard{x}{y}{bredde}{hoejde}{label}
+% Alternativ ability-boks: kort med label øverst til venstre, en oval til
+% scoren nederst, og en påhæftet "saving throw"-cirkel med lodret,
+% bogstav-for-bogstav stablet label i en smal kolonne til højre for kortet.
+% (x,y) er nederste venstre hjørne af HELE cellen (kort + smal højre-kolonne).
+% ---------------------------------------------------------------------------
+\NewDocumentCommand{\dndabilitysavecard}{m m m m m}{%
+  \pgfmathsetmacro{\dndacw}{#3-0.9}
+  \draw[dndbox] (#1,#2) rectangle ++(\dndacw,#4);
+  \node[anchor=north west, font=\sffamily\bfseries\fontsize{7.5}{9}\selectfont, text=dndsecondary]
+    at ($(#1,#2+#4)+(0.18,-0.22)$) {#5};
+  \pgfmathsetmacro{\dndaovw}{\dndacw*0.48}
+  \pgfmathsetmacro{\dndaovh}{#4*0.20}
+  \pgfmathsetmacro{\dndaovcx}{#1+\dndacw/2}
+  \pgfmathsetmacro{\dndaovcy}{#2+#4*0.30}
+  \draw[dndsecondary, line width=0.9pt, fill=dndfill]
+    (\dndaovcx,\dndaovcy) ellipse ({\dndaovw/2} and {\dndaovh/2});
+  \pgfmathsetmacro{\dndstx}{#1+\dndacw+(#3-\dndacw)/2}
+  \pgfmathsetmacro{\dndsty}{#2+#4-0.32}
+  \draw[dndsecondary, line width=0.9pt, fill=dndfill] (\dndstx,\dndsty) circle (0.15);
+  \node[anchor=north, align=center, inner sep=0pt,
+        font=\sffamily\bfseries\fontsize{4.6}{6.6}\selectfont, text=dndsecondary]
+    at ($(\dndstx,\dndsty)+(0,-0.26)$)
+    {S\\A\\V\\I\\N\\G\\[1pt]T\\H\\R\\O\\W};
+}
+
+% ---------------------------------------------------------------------------
 % \dndvaluefield{x}{y}{bredde}{hoejde}{raekkehoejde}{label}
 % Én sammenhængende boks (afrundede hjørner ligesom resten af arket) med en
 % mindre boks indeni i venstre side til at udfylde en værdi, og label-teksten
@@ -79,6 +107,37 @@
   \pgfmathsetmacro{\dndvflw}{#1+#3-\dndvflx}
   \node[font=\sffamily\bfseries\fontsize{7}{8}\selectfont, text=dndsecondary]
     at (\dndvflx+\dndvflw/2,\dndvfy+#5/2) {#6};
+}
+
+% ---------------------------------------------------------------------------
+% \dndpill{x}{y}{bredde}{hoejde}{raekkehoejde}{shape}{side}{label}
+% Ligesom \dndvaluefield, men mærket kan enten være et kvadrat eller en
+% cirkel, og kan sidde i venstre eller højre side af pillen. Bruges til at
+% variere INSPIRATION / PROFICIENCY BONUS / PASSIVE WISDOM visuelt.
+%   shape: square eller circle
+%   side : left eller right
+% ---------------------------------------------------------------------------
+\NewDocumentCommand{\dndpill}{m m m m m m m m}{%
+  \pgfmathsetmacro{\dndpy}{#2+(#4-#5)/2}
+  \draw[dndsecondary, line width=0.9pt, rounded corners=2pt, fill=dndfill]
+    (#1,\dndpy) rectangle ++(#3,#5);
+  \pgfmathsetmacro{\dndpmw}{#5*0.78}
+  \ifstrequal{#7}{left}
+    {\pgfmathsetmacro{\dndpmx}{#1+0.10}}
+    {\pgfmathsetmacro{\dndpmx}{#1+#3-\dndpmw-0.10}}
+  \pgfmathsetmacro{\dndpmy}{\dndpy+#5/2-\dndpmw/2}
+  \ifstrequal{#6}{circle}
+    {\draw[dndsecondary, line width=0.8pt, fill=dndfill]
+      (\dndpmx+\dndpmw/2,\dndpmy+\dndpmw/2) circle (\dndpmw/2);}
+    {\draw[dndsecondary, line width=0.8pt, rounded corners=1.5pt, fill=dndfill]
+      (\dndpmx,\dndpmy) rectangle ++(\dndpmw,\dndpmw);}
+  \ifstrequal{#7}{left}
+    {\pgfmathsetmacro{\dndplx}{\dndpmx+\dndpmw+0.15}
+     \pgfmathsetmacro{\dndplw}{#1+#3-0.15-\dndplx}}
+    {\pgfmathsetmacro{\dndplx}{#1+0.15}
+     \pgfmathsetmacro{\dndplw}{\dndpmx-0.15-\dndplx}}
+  \node[font=\sffamily\bfseries\fontsize{7}{8}\selectfont, text=dndsecondary]
+    at (\dndplx+\dndplw/2,\dndpy+#5/2) {#8};
 }
 
 % Ydre sideramme -- genbruges på hver side i heftet.
