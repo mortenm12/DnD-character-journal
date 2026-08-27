@@ -1,0 +1,90 @@
+% Combat stats page: AC, Initiative, Speed, HP (max/current/temp), Hit Dice, Death Saves
+\begin{tikzpicture}[
+    box/.style={draw=black, thick, rounded corners=3pt, fill=blue!6},
+    label/.style={font=\bfseries\small\sffamily, text=blue!40!black},
+    fieldlabel/.style={font=\scriptsize\sffamily, text=black!55, anchor=north west},
+  ]
+
+  % --- layout constants (cm) ---
+  \def\W{12.6}   % total width
+  \def\H{17.5}   % total height
+  \pgfmathsetmacro{\gap}{0.5}
+
+  % outer card frame (fix the bounding box first so the thick border doesn't widen it)
+  \useasboundingbox (0,0) rectangle (\W,\H);
+  \draw[black, very thick, rounded corners=8pt] (0,0) rectangle (\W,\H);
+
+  % ---------- Row 1: AC / Initiative / Speed ----------
+  \pgfmathsetmacro{\rowOneH}{3.0}
+  \pgfmathsetmacro{\rowOneY}{\H-\rowOneH-0.3}
+
+  % Armor Class shield
+  \pgfmathsetmacro{\shieldW}{3.6}
+  \begin{scope}[shift={(0.3,\rowOneY)}]
+    \draw[black, very thick, fill=blue!6, rounded corners=6pt]
+      (0,\rowOneH) -- (0,0.9)
+      to[out=-90,in=180] (\shieldW/2,-0.6)
+      to[out=0,in=-90] (\shieldW,0.9)
+      -- (\shieldW,\rowOneH) -- cycle;
+    \node[label, align=center] at (\shieldW/2, 0.55) {ARMOR\\ CLASS};
+  \end{scope}
+
+  % Initiative box
+  \pgfmathsetmacro{\smallW}{4.15}
+  \begin{scope}[shift={(0.3+\shieldW+0.35,\rowOneY)}]
+    \draw[box] (0,0) rectangle (\smallW,\rowOneH);
+    \node[label] at (\smallW/2, -0.35) {INITIATIVE};
+  \end{scope}
+
+  % Speed box
+  \begin{scope}[shift={(0.3+\shieldW+0.35+\smallW+0.35,\rowOneY)}]
+    \draw[box] (0,0) rectangle (\smallW,\rowOneH);
+    \node[label] at (\smallW/2, -0.35) {SPEED};
+  \end{scope}
+
+  % ---------- Hit Point Maximum ----------
+  \pgfmathsetmacro{\hpMaxH}{1.6}
+  \pgfmathsetmacro{\hpMaxY}{\rowOneY-\gap-\hpMaxH}
+  \draw[box] (0,\hpMaxY) rectangle (\W,\hpMaxY+\hpMaxH);
+  \node[fieldlabel] at (0.15,\hpMaxY+\hpMaxH-0.1) {Hit Point Maximum};
+
+  % ---------- Current Hit Points ----------
+  \pgfmathsetmacro{\hpBoxH}{4.0}
+  \pgfmathsetmacro{\curHpY}{\hpMaxY-\gap-\hpBoxH}
+  \draw[box] (0,\curHpY) rectangle (\W,\curHpY+\hpBoxH);
+  \node[label] at (\W/2, \curHpY-0.35) {CURRENT HIT POINTS};
+
+  % ---------- Temporary Hit Points ----------
+  \pgfmathsetmacro{\tempHpY}{\curHpY-\gap-\hpBoxH}
+  \draw[box] (0,\tempHpY) rectangle (\W,\tempHpY+\hpBoxH);
+  \node[label] at (\W/2, \tempHpY-0.35) {TEMPORARY HIT POINTS};
+
+  % ---------- Bottom row: Hit Dice / Death Saves ----------
+  \pgfmathsetmacro{\bottomH}{\tempHpY-\gap}
+  \pgfmathsetmacro{\hdW}{5.5}
+  \pgfmathsetmacro{\dsW}{\W-\hdW-0.4}
+
+  % Hit Dice
+  \draw[box] (0,0) rectangle (\hdW,\bottomH);
+  \node[label] at (\hdW/2, -0.35) {HIT DICE};
+  \pgfmathsetmacro{\totalW}{2.0}
+  \draw[black, thick, rounded corners=2pt] (0.25,\bottomH-1.1) rectangle (0.25+\totalW,\bottomH-0.25);
+  \node[fieldlabel] at (0.35,\bottomH-0.3) {Total};
+
+  % Death Saves
+  \begin{scope}[shift={(\hdW+0.4,0)}]
+    \draw[box] (0,0) rectangle (\dsW,\bottomH);
+    \node[label] at (\dsW/2, -0.35) {DEATH SAVES};
+
+    \node[label, anchor=west] at (0.3,\bottomH-0.55) {SUCCESSES};
+    \foreach \i in {0,1,2}{
+      \draw[black, thick] (\dsW-0.35-\i*0.55,\bottomH-0.55) circle (0.2);
+    }
+
+    \node[label, anchor=west] at (0.3,\bottomH-1.35) {FAILURES};
+    \foreach \i in {0,1,2}{
+      \draw[black, thick] (\dsW-0.35-\i*0.55,\bottomH-1.35) circle (0.2);
+    }
+  \end{scope}
+
+\end{tikzpicture}
